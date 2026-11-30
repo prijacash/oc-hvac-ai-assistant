@@ -1,32 +1,23 @@
 import type { Metadata } from "next";
-import { Oswald, Source_Sans_3 } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 
-const oswald = Oswald({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source",
+  variable: "--font-manrope",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Orange County HVAC Techs — heating and air conditioning",
+  title: "AI shop assistant — RAG demo by Prija Cash",
   description:
-    "Demo site for a fictional Orange County HVAC company. Air conditioning repair, heating, and maintenance plans, with an AI assistant in the corner. Not a real business.",
+    "Portfolio demo of a retrieval-augmented assistant for a fictional Orange County HVAC shop. Cited answers, real prices from the shop notes, and booking.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${oswald.variable} ${sourceSans.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full font-sans text-ink">
         <a href="#main" className="skip-link">
           Skip to content
