@@ -46,7 +46,7 @@ export function ServicesSection() {
           id="services-heading"
           className="display max-w-3xl text-5xl uppercase sm:text-6xl"
         >
-          What the trucks are for
+          Our Services
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8">
           Repair first, then a plan to keep the system on a spring and fall

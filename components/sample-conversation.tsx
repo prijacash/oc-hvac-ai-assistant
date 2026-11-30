@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { AppointmentCard } from "@/components/appointment-card";
+import { Citation } from "@/components/citation";
 import type { AppointmentResult } from "@/lib/appointments/types";
+import type { SourceCitation } from "@/lib/chat/types";
 
 const confirmed: AppointmentResult = {
   ok: true,
@@ -36,7 +38,18 @@ export function SampleConversation() {
         A weekday diagnostic visit during posted hours is $89. It is waived when
         a repair is approved on that same visit. Comfort Club members do not pay
         a diagnostic fee.
-        <Sources files={["pricing.md · Diagnostic visit"]} />
+        <SampleSources
+          openFirst
+          sources={[
+            {
+              id: "pricing-diagnostic",
+              source: "pricing.md",
+              title: "Diagnostic visit",
+              excerpt:
+                "Weekdays during posted business hours: $89.\nSaturday during posted hours: $129.\nAfter-hours emergency trip, including Sunday and holidays: $149, plus the repair.\nThe weekday or Saturday diagnostic fee is waived when the customer approves a repair on that same visit.",
+            },
+          ]}
+        />
       </Bubble>
       <Bubble role="user">
         I smell gas in the kitchen. Can you send someone?
@@ -70,7 +83,17 @@ export function SampleConversation() {
             }}
           />
         </div>
-        <Sources files={["emergency.md · Gas smell or carbon monoxide"]} />
+        <SampleSources
+          sources={[
+            {
+              id: "emergency-gas",
+              source: "emergency.md",
+              title: "Gas smell or carbon monoxide",
+              excerpt:
+                "Leave the building immediately. From outside, call 911. Then call the Southern California Gas Company emergency line at 1-800-427-2200. Do not wait for Orange County HVAC Techs. We will not dispatch a technician as the first response.",
+            },
+          ]}
+        />
       </Bubble>
       <Bubble role="user">
         Book a routine visit for Priya Shah in Irvine. The upstairs system blows
@@ -82,7 +105,17 @@ export function SampleConversation() {
           I logged that as a routine request. A real shop would still confirm the
           two-hour window by phone. This id is only a demo log.
         </p>
-        <Sources files={["booking.md · What we collect"]} />
+        <SampleSources
+          sources={[
+            {
+              id: "booking-collect",
+              source: "booking.md",
+              title: "What we collect",
+              excerpt:
+                "A service request needs a customer name, a city on the service-area list, a short description of the issue, a preferred day and time window, and an urgency. The chat does not collect a phone number or a payment.",
+            },
+          ]}
+        />
       </Bubble>
     </div>
   );
@@ -111,15 +144,18 @@ function Bubble({
   );
 }
 
-function Sources({ files }: { files: string[] }) {
+function SampleSources({
+  sources,
+  openFirst = false,
+}: {
+  sources: SourceCitation[];
+  openFirst?: boolean;
+}) {
   return (
-    <ul className="mt-2 flex flex-wrap gap-1">
-      {files.map((file) => (
-        <li
-          key={file}
-          className="border border-charcoal bg-white px-1.5 py-0.5 text-[11px] font-semibold text-ink"
-        >
-          {file}
+    <ul className="mt-2 flex flex-col items-start gap-2">
+      {sources.map((source, index) => (
+        <li key={source.id}>
+          <Citation source={source} defaultOpen={openFirst && index === 0} />
         </li>
       ))}
     </ul>

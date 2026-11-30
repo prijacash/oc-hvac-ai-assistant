@@ -4,16 +4,15 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { AppointmentCard } from "@/components/appointment-card";
+import { Citation } from "@/components/citation";
 import { SampleConversation } from "@/components/sample-conversation";
 import { APPOINTMENT_TOOL, type ChatMessage } from "@/lib/chat/types";
 import { isAppointmentResult } from "@/lib/appointments/types";
 
 const starters = [
-  "What cities do you serve?",
   "How much is a diagnostic visit?",
-  "What is included in Comfort Club?",
-  "I smell gas. What should I do?",
-  "I'd like to book a repair in Irvine.",
+  "Do you service Irvine?",
+  "Book a tune-up",
 ];
 
 type SetupState =
@@ -266,13 +265,10 @@ function MessageView({ message }: { message: ChatMessage }) {
               {message.metadata.retrieval === "keyword" ? " · keyword match" : ""}
               {message.metadata.weakMatch ? " · weak match" : ""}
             </p>
-            <ul className="mt-1 flex flex-wrap gap-1">
+            <ul className="mt-1 flex flex-col items-start gap-2">
               {message.metadata.sources.map((source) => (
-                <li
-                  key={source.id}
-                  className="border border-charcoal bg-white px-1.5 py-0.5 text-[11px] font-semibold text-ink"
-                >
-                  {source.source} · {source.title}
+                <li key={source.id}>
+                  <Citation source={source} />
                 </li>
               ))}
             </ul>

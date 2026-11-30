@@ -10,6 +10,13 @@ export function knowledgeDir(): string {
   return path.join(process.cwd(), "knowledge");
 }
 
+export function listKnowledgeFiles(): { source: string; title: string }[] {
+  return loadDocuments().map((doc) => {
+    const match = doc.text.match(/^#\s+(.+)$/m);
+    return { source: doc.source, title: match?.[1]?.trim() || doc.source };
+  });
+}
+
 export function loadDocuments(): KnowledgeDoc[] {
   const dir = knowledgeDir();
   return readdirSync(dir)

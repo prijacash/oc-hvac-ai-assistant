@@ -134,7 +134,7 @@ body {
 }
 
 .assistant-pulse {
-  animation: assistant-pulse 1.15s ease-out 1;
+  animation: assistant-pulse 1.15s ease-out 3;
 }
 
 @media (prefers-reduced-motion: reduce) {

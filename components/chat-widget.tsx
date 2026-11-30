@@ -13,6 +13,7 @@ export function ChatWidget() {
   const previousFocus = useRef<HTMLElement | null>(null);
   const everOpened = useRef(false);
   const openRef = useRef(false);
+  const skipFocus = useRef(false);
   const panelRef = useRef<ChatPanelHandle>(null);
 
   useEffect(() => {
@@ -42,12 +43,25 @@ export function ChatWidget() {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    if (!desktop.matches) return;
+    const id = window.setTimeout(() => {
+      if (openRef.current || everOpened.current) return;
+      skipFocus.current = true;
+      setOpen(true);
+    }, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
     if (!open) {
-      if (everOpened.current) previousFocus.current?.focus();
+      if (everOpened.current && !skipFocus.current) previousFocus.current?.focus();
       return;
     }
+    const shouldFocus = !skipFocus.current;
     everOpened.current = true;
-    panelRef.current?.focusInput();
+    skipFocus.current = false;
+    if (shouldFocus) panelRef.current?.focusInput();
     panelRef.current?.reveal();
   }, [open]);
 

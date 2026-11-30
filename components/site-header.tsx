@@ -3,6 +3,7 @@ import { LogoMark } from "@/components/logo-mark";
 import { company } from "@/lib/company";
 
 const links = [
+  { href: "#how", label: "How it works" },
   { href: "#services", label: "Services" },
   { href: "#area", label: "Service area" },
   { href: "#reviews", label: "Reviews" },
@@ -39,7 +40,7 @@ export function SiteHeader() {
         </AssistantLauncher>
       </div>
       <nav aria-label="Page" className="border-t border-white/20">
-        <ul className="mx-auto flex max-w-6xl gap-5 px-4 text-base font-semibold">
+        <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-5 px-4 text-base font-semibold">
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="inline-flex min-h-11 items-center hover:text-signal">
