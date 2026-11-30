@@ -2,18 +2,17 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { AppointmentCard } from "@/components/appointment-card";
+import { Citation } from "@/components/citation";
 import { SampleConversation } from "@/components/sample-conversation";
 import { APPOINTMENT_TOOL, type ChatMessage } from "@/lib/chat/types";
 import { isAppointmentResult } from "@/lib/appointments/types";
 
 const starters = [
-  "What cities do you serve?",
   "How much is a diagnostic visit?",
-  "What is included in Comfort Club?",
-  "I smell gas. What should I do?",
-  "I'd like to book a repair in Irvine.",
+  "Do you service Irvine?",
+  "Book a tune-up",
 ];
 
 type SetupState =
@@ -21,11 +20,24 @@ type SetupState =
   | { kind: "ready"; provider: string; chatModel: string }
   | { kind: "missing"; message: string };
 
-export function ChatPanel() {
+export type ChatPanelHandle = {
+  applyDraft: (text: string) => void;
+  focusInput: () => void;
+  reveal: () => void;
+};
+
+export function ChatPanel({
+  onClose,
+  handleRef,
+}: {
+  onClose: () => void;
+  handleRef: RefObject<ChatPanelHandle | null>;
+}) {
   const [setup, setSetup] = useState<SetupState>({ kind: "loading" });
   const [input, setInput] = useState("");
   const [showSample, setShowSample] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
 
   const { messages, sendMessage, status, stop, error } = useChat<ChatMessage>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -60,6 +72,20 @@ export function ChatPanel() {
     };
   }, []);
 
+  useImperativeHandle(handleRef, () => ({
+    applyDraft(text: string) {
+      setInput(text);
+    },
+    focusInput() {
+      document.getElementById("assistant-input")?.focus();
+    },
+    reveal() {
+      const log = logRef.current;
+      if (!log) return;
+      log.scrollTop = messages.length > 0 ? log.scrollHeight : 0;
+    },
+  }));
+
   useEffect(() => {
     if (messages.length === 0) return;
     bottomRef.current?.scrollIntoView({ block: "end" });
@@ -77,32 +103,37 @@ export function ChatPanel() {
   }
 
   return (
-    <section
-      id="assistant"
-      aria-label="Customer assistant"
-      className="scroll-mt-4 flex h-[min(42rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-3xl border border-line bg-cream shadow-[0_20px_50px_rgba(28,25,21,0.08)] lg:sticky lg:top-4"
-    >
-      <header className="border-b border-line px-4 py-3">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="font-semibold">Ask the shop assistant</h2>
-            <p className="text-xs text-ink/65">
-              Answers stay inside the fictional notes and cite the file.
-            </p>
-          </div>
-          <StatusPill setup={setup} busy={busy} />
+    <section aria-label="Customer assistant" className="flex h-full min-h-0 flex-col">
+      <header className="flex items-start justify-between gap-3 bg-charcoal px-4 py-3 text-white">
+        <div>
+          <h2 id="assistant-heading" className="font-display text-2xl uppercase leading-none">
+            Shop assistant
+          </h2>
+          <p className="mt-1 text-sm leading-5 text-white">
+            Answers stay inside the shop notes and cite the file.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-11 items-center border-2 border-signal px-3 font-display text-sm uppercase text-signal"
+          >
+            Close
+          </button>
+          <StatusText setup={setup} busy={busy} />
         </div>
       </header>
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" role="log" aria-live="polite">
+      <div ref={logRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" role="log" aria-live="polite">
         {setup.kind === "missing" && (
-          <div className="rounded-2xl border border-amber bg-amber/40 p-3 text-sm leading-6">
+          <div className="border-2 border-charcoal bg-[#fff4cc] p-3 text-sm leading-6">
             <p className="font-semibold">Setup needed before live answers</p>
             <p className="mt-1">{setup.message}</p>
           </div>
         )}
         {error && (
-          <p className="rounded-2xl border border-red-300 bg-red-50 p-3 text-sm text-red-950">
+          <p className="border-2 border-brand bg-[#fff1f2] p-3 text-sm text-[#6f1220]">
             {error.message || "The assistant could not answer. Check the model key and try again."}
           </p>
         )}
@@ -111,20 +142,20 @@ export function ChatPanel() {
           <MessageView key={message.id} message={message} />
         ))}
         {busy && (
-          <p className="text-sm text-ink/60 motion-reduce:animate-none">Looking that up…</p>
+          <p className="text-sm text-muted">Looking that up…</p>
         )}
         <div ref={bottomRef} />
       </div>
 
       {messages.length === 0 && (
-        <div className="flex gap-2 overflow-x-auto px-4 pb-2">
+        <div className="flex gap-2 overflow-x-auto px-3 pb-2">
           {starters.map((question) => (
             <button
               key={question}
               type="button"
               disabled={!ready || busy}
               onClick={() => submit(question)}
-              className="shrink-0 rounded-full border border-line bg-paper px-3 py-1.5 text-left text-xs disabled:opacity-50"
+              className="shrink-0 border-2 border-charcoal bg-white px-3 py-2 text-left text-sm leading-5 disabled:border-line disabled:bg-line disabled:text-ink"
             >
               {question}
             </button>
@@ -133,7 +164,7 @@ export function ChatPanel() {
       )}
 
       <form
-        className="border-t border-line p-3"
+        className="border-t-2 border-charcoal p-3"
         onSubmit={(event) => {
           event.preventDefault();
           submit(input);
@@ -156,28 +187,24 @@ export function ChatPanel() {
                 submit(input);
               }
             }}
-            className="min-h-14 flex-1 resize-none rounded-2xl border border-line bg-paper px-3 py-2 text-sm disabled:opacity-60"
+            className="min-h-16 flex-1 resize-none border-2 border-charcoal bg-paper px-3 py-2 text-base disabled:opacity-70"
           />
           {busy ? (
-            <button
-              type="button"
-              onClick={() => stop()}
-              className="rounded-full bg-ink px-4 py-3 text-sm font-semibold text-cream"
-            >
+            <button type="button" onClick={() => stop()} className="btn">
               Stop
             </button>
           ) : (
             <button
               type="submit"
               disabled={!ready || input.trim().length === 0}
-              className="rounded-full bg-orange px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+              className="btn btn-brand"
             >
               Send
             </button>
           )}
         </div>
         {ready && (
-          <p className="mt-2 text-[11px] text-ink/55">
+          <p className="mt-2 text-xs text-muted">
             {setup.provider === "gateway" ? "AI Gateway" : "OpenAI"} · {setup.chatModel}
             {messages.length === 0 && (
               <button
@@ -195,7 +222,7 @@ export function ChatPanel() {
   );
 }
 
-function StatusPill({ setup, busy }: { setup: SetupState; busy: boolean }) {
+function StatusText({ setup, busy }: { setup: SetupState; busy: boolean }) {
   const label =
     setup.kind === "loading"
       ? "Checking"
@@ -204,11 +231,7 @@ function StatusPill({ setup, busy }: { setup: SetupState; busy: boolean }) {
         : busy
           ? "Answering"
           : "Ready";
-  return (
-    <span className="rounded-full bg-paper px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-teal">
-      {label}
-    </span>
-  );
+  return <p className="text-sm font-semibold text-signal">{label}</p>;
 }
 
 function MessageView({ message }: { message: ChatMessage }) {
@@ -218,8 +241,8 @@ function MessageView({ message }: { message: ChatMessage }) {
       <div
         className={
           user
-            ? "max-w-[90%] rounded-2xl rounded-br-md bg-ink px-3 py-2 text-sm leading-6 text-cream"
-            : "max-w-[95%] space-y-2 rounded-2xl rounded-bl-md border border-line bg-paper px-3 py-2 text-sm leading-6"
+            ? "max-w-[90%] border-2 border-charcoal bg-charcoal px-3 py-2 text-sm leading-6 text-white"
+            : "max-w-[95%] space-y-2 border-2 border-charcoal bg-paper px-3 py-2 text-sm leading-6"
         }
       >
         {message.parts.map((part, index) => {
@@ -237,18 +260,15 @@ function MessageView({ message }: { message: ChatMessage }) {
         })}
         {!user && message.metadata?.sources && message.metadata.sources.length > 0 && (
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/50">
+            <p className="text-xs font-semibold text-muted">
               Sources
               {message.metadata.retrieval === "keyword" ? " · keyword match" : ""}
               {message.metadata.weakMatch ? " · weak match" : ""}
             </p>
-            <ul className="mt-1 flex flex-wrap gap-1">
+            <ul className="mt-1 flex flex-col items-start gap-2">
               {message.metadata.sources.map((source) => (
-                <li
-                  key={source.id}
-                  className="rounded-full bg-teal/10 px-2 py-0.5 text-[11px] font-medium text-teal-deep"
-                >
-                  {source.source} · {source.title}
+                <li key={source.id}>
+                  <Citation source={source} />
                 </li>
               ))}
             </ul>
@@ -265,7 +285,7 @@ function ToolView({ part }: { part: ChatMessage["parts"][number] }) {
     return <AppointmentCard result={part.output} />;
   }
   if (part.state === "output-error" && "errorText" in part) {
-    return <p className="text-red-900">The booking tool failed: {part.errorText}</p>;
+    return <p className="text-[#6f1220]">The booking tool failed: {part.errorText}</p>;
   }
-  return <p className="text-ink/60">Checking that request against the booking rules…</p>;
+  return <p className="text-muted">Checking that request against the booking rules…</p>;
 }

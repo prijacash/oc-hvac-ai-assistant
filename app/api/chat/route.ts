@@ -14,6 +14,12 @@ import { retrieve } from "@/lib/knowledge/retrieve";
 
 export const maxDuration = 60;
 
+function excerptOf(text: string): string {
+  const trimmed = text.trim();
+  if (trimmed.length <= 500) return trimmed;
+  return `${trimmed.slice(0, 500).trimEnd()}…`;
+}
+
 function safeError(error: unknown): string {
   const raw = error instanceof Error ? error.message : "unknown error";
   return raw.replace(/sk-[A-Za-z0-9_-]+/g, "sk-redacted").slice(0, 240);
@@ -74,6 +80,7 @@ export async function POST(request: Request) {
               id: chunk.id,
               source: chunk.source,
               title: chunk.title,
+              excerpt: excerptOf(chunk.text),
             })),
             retrieval: retrieval.mode,
             weakMatch: retrieval.weakMatch,

@@ -4,6 +4,7 @@ export type SourceCitation = {
   id: string;
   source: string;
   title: string;
+  excerpt?: string;
 };
 
 export type ChatMetadata = {
