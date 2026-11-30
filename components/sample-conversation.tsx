@@ -28,7 +28,7 @@ const confirmed: AppointmentResult = {
 export function SampleConversation() {
   return (
     <div className="space-y-3">
-      <p className="rounded-xl bg-amber/40 px-3 py-2 text-xs leading-5 text-ink">
+      <p className="border-2 border-charcoal bg-[#fff4cc] px-3 py-2 text-xs leading-5 text-ink">
         Sample, written by hand — not a live model response.
       </p>
       <Bubble role="user">How much is a weekday diagnostic visit?</Bubble>
@@ -101,8 +101,8 @@ function Bubble({
       <div
         className={
           user
-            ? "max-w-[90%] rounded-2xl rounded-br-md bg-ink px-3 py-2 text-sm leading-6 text-cream"
-            : "max-w-[95%] rounded-2xl rounded-bl-md border border-line bg-paper px-3 py-2 text-sm leading-6"
+            ? "max-w-[90%] border-2 border-charcoal bg-charcoal px-3 py-2 text-sm leading-6 text-white"
+            : "max-w-[95%] border-2 border-charcoal bg-paper px-3 py-2 text-sm leading-6"
         }
       >
         {children}
@@ -117,7 +117,7 @@ function Sources({ files }: { files: string[] }) {
       {files.map((file) => (
         <li
           key={file}
-          className="rounded-full bg-teal/10 px-2 py-0.5 text-[11px] font-medium text-teal-deep"
+          className="border border-charcoal bg-white px-1.5 py-0.5 text-[11px] font-semibold text-ink"
         >
           {file}
         </li>

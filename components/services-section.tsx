@@ -1,86 +1,84 @@
 const services = [
   {
+    n: "01",
     title: "AC repair",
-    text: "Warm air, short cycling, failed capacitors, and condensate leaks. Diagnosis comes before a repair price.",
+    text: "Warm air, short cycling, frozen lines, failed capacitors, fan motors, and condensate leaks. Diagnosis comes before a repair price. We work on Carrier, Trane, Lennox, Rheem, Goodman, and most other residential brands.",
+    price: "Common repairs $180–$850",
   },
   {
-    title: "Furnace repair",
-    text: "No heat, igniters, flame sensors, and inducers. A cracked heat exchanger means the furnace is shut down.",
+    n: "02",
+    title: "Heating",
+    text: "Gas and electric furnaces that will not start, short cycle, or run loud. Igniters, flame sensors, inducers, and control boards. A cracked heat exchanger shuts the furnace down. We do not patch one.",
+    price: "Common repairs $200–$900",
   },
+  {
+    n: "03",
+    title: "Maintenance plans",
+    text: "Comfort Club covers two tune-ups a year, a spring cooling visit and a fall heating visit. Members skip the diagnostic fee, get 15% off repairs, and move ahead of routine calls. Parts and refrigerant are extra.",
+    price: "$189 a year, one system",
+  },
+];
+
+const also = [
   {
     title: "Heat pumps",
-    text: "Repair and changeout for Orange County's mild climate. Rebates are checked at the visit, not quoted here.",
-  },
-  {
-    title: "Comfort Club",
-    text: "Two tune-ups a year, a waived diagnostic fee, 15% off repairs, and priority scheduling.",
+    text: "Repair, and changeouts when the ducts and electrical panel can carry the new equipment. Rebates are checked at the visit. We do not quote a rebate dollar amount here.",
   },
   {
     title: "Duct cleaning",
-    text: "Supply and return cleaning for a typical home. It is not mold remediation.",
+    text: "Supply and return cleaning on a typical house, plus a look at the ducts we can reach. It is housekeeping for dust. It is not mold remediation.",
+  },
+  {
+    title: "Outside this shop",
+    text: "No solar, pool equipment, water heaters, or plumbing. No commercial rooftop units over 10 tons. Los Angeles, Riverside, San Bernardino, and San Diego counties are off the map.",
   },
 ];
 
 export function ServicesSection() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14" aria-labelledby="services-heading">
-      <div className="max-w-2xl">
-        <h2 id="services-heading" className="display text-3xl">
-          What the shop says it does
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="scroll-mt-8 border-t-2 border-charcoal bg-white lg:scroll-mt-44"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-14">
+        <h2
+          id="services-heading"
+          className="display max-w-3xl text-5xl uppercase sm:text-6xl"
+        >
+          What the trucks are for
         </h2>
-        <p className="mt-3 text-ink/75">
-          These cards match the fictional knowledge base. The assistant is not
-          allowed to add services or prices that those notes do not contain.
+        <p className="mt-4 max-w-2xl text-lg leading-8">
+          Repair first, then a plan to keep the system on a spring and fall
+          schedule. Prices below are the shop&apos;s published ranges. A written
+          estimate after a visit controls.
         </p>
+        <ol className="mt-8 grid border-2 border-charcoal lg:grid-cols-3">
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className="border-b-2 border-charcoal p-5 last:border-b-0 lg:border-r-2 lg:border-b-0 lg:last:border-r-0"
+            >
+              <p aria-hidden="true" className="font-display text-5xl text-brand">
+                {service.n}
+              </p>
+              <h3 className="display mt-2 text-4xl uppercase">{service.title}</h3>
+              <p className="mt-3 leading-7">{service.text}</p>
+              <p className="mt-4 font-display text-2xl uppercase text-brand">
+                {service.price}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {also.map((item) => (
+            <li key={item.title} className="border-t-4 border-charcoal pt-3">
+              <h3 className="font-display text-2xl uppercase">{item.title}</h3>
+              <p className="mt-2 leading-7 text-muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
-          <li
-            key={service.title}
-            className="rounded-3xl border border-line bg-cream p-5 shadow-[0_1px_0_rgba(28,25,21,0.04)]"
-          >
-            <h3 className="text-lg font-semibold">{service.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{service.text}</p>
-          </li>
-        ))}
-        <li className="rounded-3xl bg-teal p-5 text-cream">
-          <h3 className="text-lg font-semibold">Outside the shop</h3>
-          <p className="mt-2 text-sm leading-6 text-cream/85">
-            No solar, pools, water heaters, or commercial rooftops over 10 tons.
-            Los Angeles, Riverside, San Bernardino, and San Diego counties are
-            outside the map.
-          </p>
-        </li>
-      </ul>
-      <ol className="mt-10 grid gap-4 md:grid-cols-3">
-        <Step
-          n="1"
-          title="Retrieve"
-          text="The question is matched to short passages from the markdown knowledge base."
-        />
-        <Step
-          n="2"
-          title="Answer from those notes"
-          text="The model is told to use the passages, cite the file, or say it does not know."
-        />
-        <Step
-          n="3"
-          title="Book only through a tool"
-          text="A visit is logged only after the appointment tool validates the city and the safety rules."
-        />
-      </ol>
     </section>
-  );
-}
-
-function Step({ n, title, text }: { n: string; title: string; text: string }) {
-  return (
-    <li className="rounded-3xl border border-dashed border-orange/40 bg-cream/60 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-orange-deep">
-        Step {n}
-      </p>
-      <h3 className="mt-1 font-semibold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-ink/75">{text}</p>
-    </li>
   );
 }

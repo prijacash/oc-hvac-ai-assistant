@@ -1,19 +1,16 @@
-export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
+export function LogoMark({ className = "h-12 w-12" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 48 48"
       aria-hidden="true"
       className={className}
       fill="none"
     >
-      <rect width="40" height="40" rx="12" fill="#C4490B" />
-      <circle cx="20" cy="20" r="5" fill="#FFF8EE" />
-      <path
-        d="M20 6v5.2M20 28.8V34M6 20h5.2M28.8 20H34M9.2 9.2l3.6 3.6M27.2 27.2l3.6 3.6M30.8 9.2l-3.6 3.6M12.8 27.2 9.2 30.8"
-        stroke="#FFF8EE"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+      <rect width="48" height="48" fill="#9d1c2e" />
+      <rect x="7" y="7" width="34" height="34" stroke="#f5c400" strokeWidth="2.5" />
+      <circle cx="24" cy="22" r="8" stroke="#fffcf7" strokeWidth="2" />
+      <path d="M24 14.5v15M16.5 22h15" stroke="#fffcf7" strokeWidth="2" />
+      <path d="M12 36.5h24" stroke="#f5c400" strokeWidth="2.5" />
     </svg>
   );
 }
