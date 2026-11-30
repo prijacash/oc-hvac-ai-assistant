@@ -2,7 +2,25 @@ import type { ReactNode } from "react";
 import { AppointmentCard } from "@/components/appointment-card";
 import { Citation } from "@/components/citation";
 import type { AppointmentResult } from "@/lib/appointments/types";
-import type { SourceCitation } from "@/lib/chat/types";
+import type { AnswerSnapshot, SourceCitation } from "@/lib/chat/types";
+
+const diagnosticExcerpt =
+  "Weekdays during posted business hours: $89.\nSaturday during posted hours: $129.\nAfter-hours emergency trip, including Sunday and holidays: $149, plus the repair.\nThe weekday or Saturday diagnostic fee is waived when the customer approves a repair on that same visit.";
+
+export const featuredAnswer: AnswerSnapshot = {
+  sample: true,
+  question: "How much is a weekday diagnostic visit?",
+  preview:
+    "A weekday diagnostic visit during posted hours is $89. It is waived when a repair is approved on that same visit. Comfort Club members do not pay a diagnostic fee.",
+  sources: [
+    {
+      id: "pricing-diagnostic",
+      source: "pricing.md",
+      title: "Diagnostic visit",
+      excerpt: diagnosticExcerpt,
+    },
+  ],
+};
 
 const confirmed: AppointmentResult = {
   ok: true,
@@ -30,7 +48,7 @@ const confirmed: AppointmentResult = {
 export function SampleConversation() {
   return (
     <div className="space-y-3">
-      <p className="border-2 border-charcoal bg-[#fff4cc] px-3 py-2 text-xs leading-5 text-ink">
+      <p className="rounded-xl border border-accent/40 bg-accent/10 px-3 py-2 text-xs leading-5 text-ink">
         Sample, written by hand — not a live model response.
       </p>
       <Bubble role="user">How much is a weekday diagnostic visit?</Bubble>
@@ -45,8 +63,7 @@ export function SampleConversation() {
               id: "pricing-diagnostic",
               source: "pricing.md",
               title: "Diagnostic visit",
-              excerpt:
-                "Weekdays during posted business hours: $89.\nSaturday during posted hours: $129.\nAfter-hours emergency trip, including Sunday and holidays: $149, plus the repair.\nThe weekday or Saturday diagnostic fee is waived when the customer approves a repair on that same visit.",
+              excerpt: diagnosticExcerpt,
             },
           ]}
         />
@@ -134,8 +151,8 @@ function Bubble({
       <div
         className={
           user
-            ? "max-w-[90%] border-2 border-charcoal bg-charcoal px-3 py-2 text-sm leading-6 text-white"
-            : "max-w-[95%] border-2 border-charcoal bg-paper px-3 py-2 text-sm leading-6"
+            ? "max-w-[90%] rounded-2xl bg-accent px-3 py-2 text-sm leading-6 text-[#1a140c]"
+            : "max-w-[95%] rounded-2xl border border-line bg-white/5 px-3 py-2 text-sm leading-6 text-ink"
         }
       >
         {children}

@@ -15,7 +15,7 @@ export function Citation({
 
   if (!excerpt) {
     return (
-      <span className="border-2 border-charcoal bg-white px-2 py-1 text-xs font-semibold text-ink">
+      <span className="text-xs font-semibold text-accent">
         {source.source} · {source.title}
       </span>
     );
@@ -27,15 +27,15 @@ export function Citation({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="border-2 border-charcoal bg-white px-2 py-1 text-left text-xs font-semibold text-ink underline decoration-brand decoration-2 underline-offset-2"
+        className="rounded-lg border border-line bg-white/5 px-2 py-1 text-left text-xs font-semibold text-ink"
       >
-        {source.source} · {source.title}
-        <span className="ml-2 font-sans font-semibold no-underline text-brand">
-          {open ? "Hide passage" : "Show passage"}
+        <span className="underline decoration-accent decoration-2 underline-offset-2">
+          {source.source} · {source.title}
         </span>
+        <span className="ml-2 text-accent">{open ? "Hide passage" : "Show passage"}</span>
       </button>
       {open ? (
-        <blockquote className="mt-1 border-l-4 border-brand bg-white px-2 py-2 text-xs leading-5 whitespace-pre-wrap text-ink">
+        <blockquote className="mt-2 whitespace-pre-wrap rounded-lg border border-line bg-black/20 px-2 py-2 text-xs leading-5 text-ink">
           {excerpt}
         </blockquote>
       ) : null}
