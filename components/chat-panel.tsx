@@ -89,7 +89,7 @@ export function ChatPanel() {
   return (
     <div
       id="assistant"
-      className="mx-auto grid max-w-6xl items-stretch gap-5 px-4 pb-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]"
+      className="mx-auto grid max-w-6xl items-stretch gap-5 px-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]"
     >
       <section aria-label="Customer assistant" className="panel flex h-[min(40rem,72vh)] min-h-[28rem] flex-col">
         <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">

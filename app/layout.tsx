@@ -9,9 +9,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "AI shop assistant — RAG demo by Prija Cash",
+  title: "Never miss the lead — RAG shop assistant demo",
   description:
-    "Portfolio demo of a retrieval-augmented assistant for a fictional Orange County HVAC shop. Cited answers, real prices from the shop notes, and booking.",
+    "Portfolio demo by Prija Cash. An AI assistant that answers from a fictional HVAC shop's own docs, with citations and booking.",
   robots: { index: false, follow: false },
 };
 
